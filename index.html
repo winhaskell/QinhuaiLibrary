@@ -1,1 +1,225 @@
-index 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>秦淮区图书馆 | 书香秦淮 · 公共文化服务门户</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body id="top">
+  <!-- 1. 顶部状态栏 -->
+  <div class="top-bar">
+    <div class="container top-inner">
+      <div><span class="status-dot"></span>今日正常开放：09:00 - 21:00（24小时城市书房全天候开放）</div>
+      <div class="top-tools">
+        <button class="btn-care" id="careToggle">关怀版 / 大字号：关</button>
+        <span>咨询热线：025-5220-XXXX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主导航栏 -->
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg width="44" height="44" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="8" fill="#1E4B63"/>
+          <path d="M8 15L21 9L34 15" stroke="#A67C52" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M12 16V27M21 14V27M30 16V27" stroke="#F8F6F1" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 31C11 29 15 33 21 31C27 29 31 33 35 31" stroke="#A67C52" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-name">秦淮区图书馆</span>
+          <span class="brand-en">QINHUAI DISTRICT LIBRARY</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="导航菜单">☰</button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#top">首页</a>
+        <a href="#aboutSec">馆情概况</a>
+        <a href="#opacSec">资源检索</a>
+        <a href="#serviceSec">读者服务</a>
+        <a href="#eventSec">文化活动</a>
+        <a href="#heritageSec">秦淮地方文献</a>
+        <button class="btn-login" onclick="document.getElementById('loginModal').style.display='flex'">读者证登录 / 我的借阅</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. 首屏核心功能区（OPAC 一站式统一检索） -->
+  <section class="hero" id="opacSec">
+    <div class="container">
+      <h1>阅见秦淮文脉 · 共享书香时光</h1>
+      <p class="hero-desc">南京市秦淮区公共文化服务核心枢纽 · 全市公共图书馆通借通还成员馆</p>
+      <div class="opac-card">
+        <div class="opac-tabs">
+          <button class="opac-tab active" data-cat="all">全部馆藏</button>
+          <button class="opac-tab" data-cat="paper">馆藏纸质书</button>
+          <button class="opac-tab" data-cat="ebook">电子图书</button>
+          <button class="opac-tab" data-cat="journal">学术期刊</button>
+          <button class="opac-tab" data-cat="local">地方文献</button>
+        </div>
+        <div class="opac-row">
+          <input type="text" id="opacInput" placeholder="输入书名、作者、ISBN 号即可一键检索（如：红楼梦、金陵掌故、考研）..." />
+          <button class="btn-search" id="opacSearchBtn">检索馆藏</button>
+        </div>
+        <div class="hot-search">
+          <span>热门搜索：</span>
+          <span class="hot-link" data-kw="红楼梦">红楼梦</span>
+          <span class="hot-link" data-kw="金陵掌故">金陵掌故</span>
+          <span class="hot-link" data-kw="考研">考研自习</span>
+          <span class="hot-link" data-kw="绘本">少儿绘本</span>
+        </div>
+        <div class="opac-output" id="opacOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 高频读者服务“金刚区”（6 宫格） -->
+  <section class="section" id="serviceSec">
+    <div class="container">
+      <div class="sec-header">
+        <h2 class="sec-title">高频读者服务</h2>
+        <span class="sec-en">READER SERVICES</span>
+      </div>
+      <div class="grid-6">
+        <a href="#seatSec" class="srv-box">
+          <span class="srv-icon">🪑</span>
+          <div class="srv-title">入馆 / 座位预约</div>
+          <div class="srv-sub">查看当前在馆人数与空余座位</div>
+        </a>
+        <div class="srv-box" onclick="alert('办证与借阅规则：\n1. 凭本人二代身份证或电子社保卡免费免押金开通读者证。\n2. 全市通借通还，单证每次可借纸质图书10册，借期30天，支持线上续借1次。')">
+          <span class="srv-icon">🪪</span>
+          <div class="srv-title">办证与借阅规则</div>
+          <div class="srv-sub">身份证免押金办证及续借说明</div>
+        </div>
+        <a href="#aboutSec" class="srv-box">
+          <span class="srv-icon">🚇</span>
+          <div class="srv-title">交通指南与开闭馆</div>
+          <div class="srv-sub">馆舍地址、地铁路线及开放公告</div>
+        </a>
+        <div class="srv-box" onclick="alert('数字资源库：\n读者证登录后可24小时免费访问中国知网、万方数据、超星电子书及新语有声听书资源。')">
+          <span class="srv-icon">💻</span>
+          <div class="srv-title">数字资源库</div>
+          <div class="srv-sub">知网、万方、超星电子书与听书</div>
+        </div>
+        <div class="srv-box" onclick="var b=prompt('请输入您想荐购的图书名称及作者：');if(b)alert('感谢您的荐购！《'+b+'》已提交至采访编目部审核。')">
+          <span class="srv-icon">📚</span>
+          <div class="srv-title">新书速递 / 荐购</div>
+          <div class="srv-sub">每月新书榜单及在线提交想看书单</div>
+        </div>
+        <div class="srv-box" onclick="alert('总分馆导航：\n覆盖夫子庙、朝天宫、大光路、瑞金路、中华门等全区12个街道分馆及24小时城市书房网点。')">
+          <span class="srv-icon">🏛️</span>
+          <div class="srv-title">总分馆导航</div>
+          <div class="srv-sub">全区街道文化站及24h城市书房</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 新闻动态与讲座活动（双栏信息流） -->
+  <section class="section" id="eventSec" style="padding-top:0;">
+    <div class="container dual-layout">
+      <div class="panel">
+        <div class="sec-header">
+          <h2 class="sec-title">通知公告 &amp; 馆内新闻</h2>
+          <span class="sec-en">NEWS</span>
+        </div>
+        <div class="news-row" onclick="alert('闭馆与开放公告：本周一上午进行馆内图书消杀与系统维护，13:00起恢复正常开放；24小时城市书房全天候正常开放。')">
+          <span>【开放公告】关于周一例行内部整理及开放时间调整的通知</span>
+          <span style="color:var(--text-muted)">11-28</span>
+        </div>
+        <div class="news-row" onclick="alert('志愿者招募：现面向社会招募文化志愿服务者，协助开展少儿导读、古籍修复体验与秩序引导，服务满时长可开具志愿证明。')">
+          <span>【志愿招募】秦淮区图书馆2026年文化志愿者招募启事</span>
+          <span style="color:var(--text-muted)">11-21</span>
+        </div>
+        <div class="news-row" onclick="alert('阅读推广周：本月开展“书香润秦淮”全民阅读推广周，集齐三枚阅读印章可兑换秦淮文创书签。')">
+          <span>【阅读推广】“书香润秦淮”全民阅读推广周活动一览</span>
+          <span style="color:var(--text-muted)">11-14</span>
+        </div>
+        <div class="news-row" onclick="alert('数字资源上新：新增《金陵历代方志集成》全文检索库，支持馆内及远程读者证访问。')">
+          <span>【资源上新】《金陵历代方志集成》数据库正式上线</span>
+          <span style="color:var(--text-muted)">11-06</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-header">
+          <h2 class="sec-title">秦淮悦读 · 文化活动报名</h2>
+          <span class="sec-en">EVENTS</span>
+        </div>
+        <div class="event-card">
+          <img src="images/event-feiyi.jpg" alt="秦淮非遗手作体验" class="event-thumb" onerror="this.style.display='none'" />
+          <div class="event-info">
+            <strong>秦淮非遗手作体验：金陵刻经与线装书制作</strong>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">周六 14:30 · 二楼非遗研习室 · 剩余名额：<span style="color:var(--cinnabar);font-weight:bold;">9人</span></div>
+          </div>
+          <button class="btn-join" onclick="joinLibraryEvent('秦淮非遗手作体验')">立即报名</button>
+        </div>
+        <div class="event-card">
+          <img src="images/event-poetry.jpg" alt="金陵诗词赏析讲座" class="event-thumb" onerror="this.style.display='none'" />
+          <div class="event-info">
+            <strong>金陵诗词赏析讲座：历代文人笔下的十里秦淮</strong>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">周日 10:00 · 一楼学术报告厅 · 剩余名额：<span style="color:var(--cinnabar);font-weight:bold;">24人</span></div>
+          </div>
+          <button class="btn-join" onclick="joinLibraryEvent('金陵诗词赏析讲座')">立即报名</button>
+        </div>
+        <div class="event-card" style="margin-bottom:0;">
+          <img src="images/event-kids.jpg" alt="周末少儿绘本故事会" class="event-thumb" onerror="this.style.display='none'" />
+          <div class="event-info">
+            <strong>“童阅秦淮”周末少儿绘本故事会</strong>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">周日 15:00 · 一楼少儿借阅区 · 剩余名额：<span style="color:var(--cinnabar);font-weight:bold;">6组家庭</span></div>
+          </div>
+          <button class="btn-join" onclick="joinLibraryEvent('周末少儿绘本故事会')">立即报名</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 入馆与自习座位在线预约 -->
+  <section class="section" id="seatSec" style="padding-top:0;">
+    <div class="container">
+      <div class="panel">
+        <div class="sec-header">
+          <h2 class="sec-title">入馆与自习室座位在线预约</h2>
+          <span class="sec-en">SEAT RESERVATION</span>
+        </div>
+        <div class="seat-overview">
+          <div class="seat-pill">
+            <strong>综合阅览与考研自习区</strong>
+            <div>当前在馆：156 人 | 空余座位：<span style="color:#16A34A;font-weight:700;">44 座</span></div>
+          </div>
+          <div class="seat-pill" style="border-left-color:var(--cinnabar);">
+            <strong>24小时自助城市书房</strong>
+            <div>当前在馆：22 人 | 空余座位：<span style="color:#16A34A;font-weight:700;">18 座</span></div>
+          </div>
+        </div>
+        <form id="seatBookingForm" class="form-2col">
+          <div class="f-item">
+            <label>读者姓名 *</label>
+            <input type="text" id="bName" placeholder="请输入姓名" required />
+          </div>
+          <div class="f-item">
+            <label>读者证号 / 手机号 *</label>
+            <input type="text" id="bPhone" placeholder="请输入读者证号或手机号" required />
+          </div>
+          <div class="f-item">
+            <label>预约区域 *</label>
+            <select id="bArea">
+              <option value="二楼综合阅览自习区">二楼综合阅览自习区</option>
+              <option value="三楼静心考研自习室">三楼静心考研自习室</option>
+              <option value="一楼24小时城市书房">一楼24小时城市书房</option>
+            </select>
+          </div>
+          <div class="f-item">
+            <label>到馆日期与时段 *</label>
+            <select id="bSlot">
+              <option value="今日 上午场 (09:00-13:00)">今日 上午场 (09:00-13:00)</option>
+              <option value="今日 下午场 (13:00-17:30)">今日 下午场 (13:00-17:30)</option>
+              <option value="今日 晚间场 (17:30-21:00)">今日 晚间场 (17:30-21:00)</option>
+              <option value="明日 全天场 (09:00-21:00)">明日 全天场 (09:00-21:00)</option>
+            </select>
+          </div>
+          <div class="f-item" style="grid-column:1/-1;">
+            <button type="submit" class="btn-search" style="padding:13px;width:100%;">确认预约并生成入馆凭证</button>
+
