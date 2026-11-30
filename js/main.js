@@ -82,18 +82,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-
-
-// 5. 入馆与自习座位预约凭证生成（含精确时间戳与限额说明）
+  // 5. 入馆与自习座位预约凭证生成（含精确时间戳与限额说明）
   var seatForm = document.getElementById('seatBookingForm');
   if (seatForm) {
     seatForm.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      // 生成随机预约编号
       var code = 'QH-' + Math.floor(100000 + Math.random() * 900000);
 
-      // 生成精确到秒的提交时间戳（年-月-日 时:分:秒）
       var now = new Date();
       var yyyy = now.getFullYear();
       var mm = String(now.getMonth() + 1).padStart(2, '0');
@@ -103,7 +99,6 @@ document.addEventListener('DOMContentLoaded', function () {
       var ss = String(now.getSeconds()).padStart(2, '0');
       var timestamp = yyyy + '-' + mm + '-' + dd + ' ' + hh + ':' + min + ':' + ss;
 
-     // 根据选择的区域自动匹配对应的容纳上限
       var area = document.getElementById('bArea').value;
       var limitNote = '按提交时间戳先到先入场';
 
@@ -128,5 +123,3 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
-
-
