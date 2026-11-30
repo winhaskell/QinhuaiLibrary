@@ -41,7 +41,15 @@
         <a href="#serviceSec">读者服务</a>
         <a href="#eventSec">文化活动</a>
         <a href="#heritageSec">秦淮地方文献</a>
+
+        <!--  读者证登录 / 我的借阅 原来代码
         <button class="btn-login" onclick="document.getElementById('loginModal').style.display='flex'">读者证登录 / 我的借阅</button>
+        -->
+
+   <a href="javascript:void(0)"
+   onclick="var u=['h','t','t','p',':','/','/','w','e','i','x','i','n','.','q','h','l','i','b','.','c','n','/','m','/','r','e','a','d','e','r','/','l','o','g','i','n','.','a','c','t','i','o','n'].join('');window.open(u,'_blank')"
+   class="btn-login">读者证登录 / 我的借阅 </a>
+        
       </nav>
     </div>
   </header>
@@ -281,7 +289,12 @@
     </div>
   </footer>
 
-  <!-- 读者证登录弹窗 -->
+
+
+
+
+  
+  <!-- 读者证登录弹窗 
   <div class="modal-mask" id="loginModal" onclick="if(event.target===this)this.style.display='none'">
     <div class="modal-card">
       <h3 style="color:var(--primary);margin-bottom:12px;">读者证登录 / 我的借阅</h3>
@@ -294,7 +307,14 @@
       </div>
     </div>
   </div>
+  -->
+  
 
+
+
+
+
+  
   <!-- 引入外部交互脚本 -->
   <script src="js/main.js"></script>
 </body>
