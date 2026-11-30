@@ -127,3 +127,6 @@ document.addEventListener('DOMContentLoaded', function () {
         '<div style="margin-top:8px;font-size:12px;color:#047857;">💡 提示：请截图保存此凭证（含完整时间戳），到馆后经工作人员核验时间戳顺序入场（迟到超过30分钟名额自动顺延）。</div>';
     });
   }
+});
+
+
