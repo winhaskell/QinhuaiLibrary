@@ -219,15 +219,37 @@
               <option value="一楼24小时自助图书馆">一楼24小时自助图书馆</option>
             </select>
           </div>
+
+
+      <div class="f-item">
+            <label>预约到馆日期 *</label>
+            <input type="date" id="bDate" required />
+          </div>
+          <div class="f-item">
+            <label>预约时段 *</label>
+            <select id="bSlot">
+              <option value="上午场 (09:00-13:00)">上午场 (09:00-13:00)</option>
+              <option value="下午场 (13:00-17:30)">下午场 (13:00-17:30)</option>
+              <option value="晚间场 (17:30-21:00)">晚间场 (17:30-21:00)</option>
+            </select>
+          </div>
+
+
+          <!-- 到馆时段 原来代码 
           <div class="f-item">
             <label>到馆日期与时段 *</label>
             <select id="bSlot">
               <option value="今日 上午场 (09:00-13:00)">今日 上午场 (09:00-13:00)</option>
               <option value="今日 下午场 (13:00-17:30)">今日 下午场 (13:00-17:30)</option>
               <option value="今日 晚间场 (17:30-21:00)">今日 晚间场 (17:30-21:00)</option>
-              <option value="明日 全天场 (09:00-21:00)">明日 全天场 (09:00-21:00)</option>
+              
             </select>
           </div>
+          -->
+
+
+
+          
           <div class="f-item" style="grid-column:1/-1;">
             <button type="submit" class="btn-search" style="padding:13px;width:100%;">确认预约并生成入馆凭证</button>
           </div>
