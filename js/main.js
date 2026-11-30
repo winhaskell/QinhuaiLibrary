@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
     { title: '金陵掌故与老城南记忆', author: '南京地方志编纂组', cat: 'local', loc: '三楼秦淮地方文献库 · 索书号 K295.31/08', status: '在馆可借' },
     { title: '江南贡院科举史研究', author: '周道振 编著', cat: 'journal', loc: '中国知网学术期刊库 · 馆内免费全文下载', status: '在线可阅' },
     { title: '十里秦淮河志', author: '秦淮文化研究会', cat: 'ebook', loc: '超星电子图书库 · 扫码/读者证全天候阅读', status: '在线可阅' },
-    { title: '民国风度', author: '高等教育研究组', cat: 'paper', loc: '三楼历史借阅区 C2架 · 索书号 H810.9/45', status: '在馆可借' },
+    { title: '民国风度', author: '徐百柯', cat: 'paper', loc: '三楼历史借阅区 C2架 · 索书号 H810.9/45', status: '在馆可借' },
     { title: '秦淮灯彩与非遗手作图典', author: '秦淮非遗保护中心', cat: 'paper', loc: '四楼少儿与绘本专区 D1架 · 索书号 J528/19', status: '已借出' }
   ];
 
