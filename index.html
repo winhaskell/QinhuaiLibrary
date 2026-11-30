@@ -222,4 +222,82 @@
           </div>
           <div class="f-item" style="grid-column:1/-1;">
             <button type="submit" class="btn-search" style="padding:13px;width:100%;">确认预约并生成入馆凭证</button>
+          </div>
+        </form>
+        <div class="ticket-box" id="ticketPanel"></div>
+      </div>
+    </div>
+  </section>
 
+  <!-- 5. 特色馆藏专栏：秦淮文脉 · 地方文献库 -->
+  <section class="section" id="heritageSec" style="padding-top:0;">
+    <div class="container">
+      <div class="sec-header">
+        <h2 class="sec-title">秦淮文脉 · 地方文献库</h2>
+        <span class="sec-en">QINHUAI SPECIAL COLLECTIONS</span>
+      </div>
+      <div class="heritage-grid">
+        <div class="her-item">
+          <h3>夫子庙科举文化展厅</h3>
+          <p>收录江南贡院历史图录、明清金陵科举名录与科举制度研究文献。</p>
+        </div>
+        <div class="her-item">
+          <h3>秦淮河历史志展厅</h3>
+          <p>系统整理十里秦淮水系变迁、古桥名胜与历代文人咏秦淮诗文典籍。</p>
+        </div>
+        <div class="her-item">
+          <h3>金陵非遗数字展厅</h3>
+          <p>涵盖秦淮灯彩、南京白局、金陵刻经印刷技艺等非物质文化遗产档案。</p>
+        </div>
+        <div class="her-item">
+          <h3>老城南记忆影像展厅</h3>
+          <p>珍藏门东、门西及夫子庙街区历史老照片、地方掌故与市井生活史料。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 底部信息栏（Footer） -->
+  <footer id="aboutSec">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h4>秦淮区图书馆（馆情概况）</h4>
+          <p>馆舍地址：南京市秦淮区（近夫子庙/老门东文化片区）</p>
+          <p>开放时间：周二至周日 09:00 - 21:00（24小时城市书房全天开放）</p>
+          <p>咨询电话：025-5220-XXXX | 读者意见箱：reader@qinhuailib.cn</p>
+        </div>
+        <div>
+          <h4>公共文化服务联盟</h4>
+          <p><a href="http://jslib.org.cn" target="_blank">南京图书馆</a> · <a href="http://jllib.cn" target="_blank">金陵图书馆</a></p>
+          <p>江苏省公共文化云 · 南京市公共图书馆通借通还网络</p>
+        </div>
+        <div>
+          <h4>全区总分馆网点</h4>
+          <p>夫子庙分馆 · 朝天宫分馆 · 大光路分馆 · 瑞金路分馆 · 中华门分馆及12个街道文化站</p>
+        </div>
+      </div>
+      <div class="copy-line">© 2026 南京市秦淮区图书馆 版权所有 | 苏ICP备XXXXXXXX号 | 支持无障碍浏览与适老大字号模式</div>
+    </div>
+  </footer>
+
+  <!-- 读者证登录弹窗 -->
+  <div class="modal-mask" id="loginModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal-card">
+      <h3 style="color:var(--primary);margin-bottom:12px;">读者证登录 / 我的借阅</h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">支持南京市公共图书馆一卡通读者证号或身份证号登录查询借阅与续借。</p>
+      <input type="text" placeholder="请输入读者证号 / 身份证号" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;margin-bottom:10px;" />
+      <input type="password" placeholder="默认密码为身份证后6位" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;margin-bottom:14px;" />
+      <div style="display:flex;gap:10px;">
+        <button class="btn-login" style="flex:1;" onclick="alert('演示提示：读者证系统对接后，此处将直接显示您的当前借阅书目与一键续借按钮。');document.getElementById('loginModal').style.display='none'">登录查询</button>
+        <button onclick="document.getElementById('loginModal').style.display='none'" style="padding:8px 16px;border:1px solid var(--border);background:#fff;border-radius:6px;cursor:pointer;">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入外部交互脚本 -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+            
