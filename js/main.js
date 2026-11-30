@@ -82,19 +82,48 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  // 5. 入馆与自习座位预约凭证生成
+
+
+// 5. 入馆与自习座位预约凭证生成（含精确时间戳与限额说明）
   var seatForm = document.getElementById('seatBookingForm');
   if (seatForm) {
     seatForm.addEventListener('submit', function (e) {
       e.preventDefault();
+
+      // 生成随机预约编号
       var code = 'QH-' + Math.floor(100000 + Math.random() * 900000);
+
+      // 生成精确到秒的提交时间戳（年-月-日 时:分:秒）
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      var hh = String(now.getHours()).padStart(2, '0');
+      var min = String(now.getMinutes()).padStart(2, '0');
+      var ss = String(now.getSeconds()).padStart(2, '0');
+      var timestamp = yyyy + '-' + mm + '-' + dd + ' ' + hh + ':' + min + ':' + ss;
+
+     // 根据选择的区域自动匹配对应的容纳上限
+      var area = document.getElementById('bArea').value;
+      var limitNote = '按提交时间戳先到先入场';
+
+      if (area === '三楼阅览室') {
+        limitNote = '三楼阅览室上限 30 人，按提交时间戳先到先入场';
+      } else if (area === '四楼阅览室') {
+        limitNote = '四楼阅览室上限 20 人，按提交时间戳先到先入场';
+      } else if (area === '一楼24小时自助图书馆') {
+        limitNote = '一楼24小时自助图书馆上限 8 人，按提交时间戳先到先入场';
+      }
+
       var box = document.getElementById('ticketPanel');
       box.style.display = 'block';
       box.innerHTML =
         '<strong style="color:#065F46;">✅ 秦淮区图书馆 · 入馆预约凭证已生成（编号：' + code + '）</strong>' +
-        '<div style="margin-top:8px;font-size:14px;">读者姓名：' + document.getElementById('bName').value + ' | 证件/电话：' + document.getElementById('bPhone').value + '<br>' +
-        '预约区域：' + document.getElementById('bArea').value + ' | 到馆时段：' + document.getElementById('bSlot').value + '</div>' +
-        '<div style="margin-top:6px;font-size:12px;color:#047857;">💡 请截图保存此凭证，到馆后在一楼闸机或服务台核验入座（迟到30分钟座位自动释放）。</div>';
+        '<div style="margin-top:8px;font-size:14px;line-height:1.7;">' +
+          '<strong>提交时间戳：</strong><span style="color:#B83B0A;font-weight:700;">' + timestamp + '</span>（' + limitNote + '）<br>' +
+          '读者姓名：' + document.getElementById('bName').value + ' | 证件/电话：' + document.getElementById('bPhone').value + '<br>' +
+          '预约区域：' + area + ' | 到馆时段：' + document.getElementById('bSlot').value +
+        '</div>' +
+        '<div style="margin-top:8px;font-size:12px;color:#047857;">💡 提示：请截图保存此凭证（含完整时间戳），到馆后经工作人员核验时间戳顺序入场（迟到超过30分钟名额自动顺延）。</div>';
     });
   }
-});
