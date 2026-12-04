@@ -297,3 +297,129 @@ footer { background: #26495C; color: #E2EBF0; padding: 48px 0 26px; font-size: c
         height: 220px;
     }
 }
+
+
+
+
+
+
+/* PRIVACY POLICY MODAL */
+.privacy-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.privacy-modal.show {
+    display: flex;
+}
+
+.privacy-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 35px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.privacy-modal-content h2 {
+    color: var(--primary);
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.privacy-update {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.privacy-body h3 {
+    color: var(--primary);
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.privacy-body p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
+
+.privacy-close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    border: none;
+    background: transparent;
+    color: #777;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.privacy-close:hover {
+    color: var(--cinnabar);
+}
+
+.privacy-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.privacy-footer button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 35px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.privacy-footer button:hover {
+    background: var(--primary-dark);
+}
+
+/* Footer link */
+.footer-bottom a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-bottom a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.footer-divider {
+    margin: 0 8px;
+    color: #aaa;
+}
+
+@media (max-width: 600px) {
+    .privacy-modal-content {
+        padding: 25px 20px;
+        max-height: 85vh;
+    }
+
+    .privacy-modal-content h2 {
+        font-size: 21px;
+    }
+
+    .privacy-body p {
+        font-size: 13px;
+    }
+}
