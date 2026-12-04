@@ -150,3 +150,61 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+
+
+
+
+
+
+
+
+
+
+// PRIVACY POLICY MODAL
+document.addEventListener('DOMContentLoaded', function () {
+
+    const modal = document.getElementById('privacyModal');
+    const openBtn = document.getElementById('privacyLink');
+    const closeBtn = document.getElementById('privacyClose');
+    const confirmBtn = document.getElementById('privacyConfirm');
+
+    if (!modal || !openBtn || !closeBtn || !confirmBtn) {
+        return;
+    }
+
+    function openPrivacy() {
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+
+    function closePrivacy() {
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openPrivacy();
+    });
+
+    closeBtn.addEventListener('click', closePrivacy);
+    confirmBtn.addEventListener('click', closePrivacy);
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+            closePrivacy();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+            closePrivacy();
+        }
+    });
+
+});
